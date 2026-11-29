@@ -45,7 +45,7 @@ rustls-pki-types = "1"
 x509-parser = "0.16"
 sha2 = "0.10"
 base64 = "0.22"
-rusqlite = { version = "0.32", features = ["bundled"] }
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
 tokio-postgres = "0.7"
 mysql_async = { version = "0.34", default-features = false, features = ["default-rustls"] }
 clap = { version = "4", features = ["derive"] }

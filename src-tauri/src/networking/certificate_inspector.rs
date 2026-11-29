@@ -375,6 +375,13 @@ pub async fn inspect_tls_certificate(
     })
 }
 
+/// Inspect the peer TLS certificate for an HTTPS/WSS URL or host:port (defaults to port 443).
+pub async fn inspect_certificate_native(
+    raw_target: &str,
+) -> Result<NativeCertificateInspectionResult, AppError> {
+    inspect_tls_certificate(raw_target, 443).await
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -386,5 +393,19 @@ mod tests {
         assert!(check_san_hostname_match("github.com", &sans, ""));
         assert!(!check_san_hostname_match("sub.api.github.com", &sans, ""));
         assert!(!check_san_hostname_match("evil.com", &sans, ""));
+    }
+
+    #[tokio::test]
+    async fn inspect_certificate_native_handles_plaintext_and_empty_targets() {
+        let err = inspect_certificate_native("   ").await.unwrap_err();
+        assert_eq!(err.code, "INVALID_TARGET");
+
+        let http_res = inspect_certificate_native("http://localhost:8080/health")
+            .await
+            .expect("plaintext target should return non-fatal inspection result");
+        assert!(!http_res.protocol_supported);
+        assert_eq!(http_res.hostname, "localhost");
+        assert_eq!(http_res.port, 8080);
+        assert!(http_res.certificate.is_none());
     }
 }
