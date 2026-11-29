@@ -1136,8 +1136,11 @@ pub fn restore_sqlite_database(conn: &mut Connection, src_path: &Path) -> Result
         ));
     }
 
-    let backup = rusqlite::backup::Backup::new(&src_conn, conn)?;
-    backup.run_to_completion(100, Duration::from_millis(10), None)?;
+    {
+        let backup = rusqlite::backup::Backup::new(&src_conn, conn)?;
+        backup.run_to_completion(100, Duration::from_millis(10), None)?;
+    }
+
     conn.execute_batch("PRAGMA foreign_keys = ON;")?;
     Ok(())
 }
@@ -1247,5 +1250,29 @@ mod tests {
         let report2 = import_indexeddb_payload(&mut conn, &skip_payload).unwrap();
         assert_eq!(report2.skipped_counts.get("collections"), Some(&1));
         assert_eq!(report2.imported_counts.get("collections"), Some(&0));
+    }
+
+    #[test]
+    fn backs_up_and_restores_sqlite_database_preserving_foreign_keys() {
+        let mut src_conn = Connection::open_in_memory().unwrap();
+        run_migrations(&mut src_conn).unwrap();
+
+        let backup_path = std::env::temp_dir().join(format!(
+            "api_studio_backup_test_{}.sqlite3",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_file(&backup_path);
+
+        backup_sqlite_database(&src_conn, &backup_path).unwrap();
+
+        let mut dst_conn = Connection::open_in_memory().unwrap();
+        restore_sqlite_database(&mut dst_conn, &backup_path).unwrap();
+
+        let fk_enabled: i64 = dst_conn
+            .query_row("PRAGMA foreign_keys", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(fk_enabled, 1);
+
+        let _ = std::fs::remove_file(&backup_path);
     }
 }
