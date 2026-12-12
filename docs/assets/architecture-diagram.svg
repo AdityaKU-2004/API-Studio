@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="430" viewBox="0 0 1160 430" role="img" aria-label="API Studio Dual Web and Tauri 2 Rust Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080C15" />
+      <stop offset="100%" stop-color="#0D1526" />
+    </linearGradient>
+    <filter id="archGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <path id="webLink" d="M 460 198 L 295 256" />
+    <path id="tauriLink" d="M 700 198 L 865 256" />
+    <path id="uiToBridge" d="M 580 116 L 580 154" />
+  </defs>
+
+  <rect width="1160" height="430" rx="16" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <text x="32" y="36" font-family="Inter, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">
+    Hybrid Web &amp; Tauri 2 + Rust Desktop Architecture
+  </text>
+  <text x="32" y="56" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#94A3B8">
+    One React + TypeScript + Zustand codebase with automatic runtime detection across browser &amp; native Linux/Desktop
+  </text>
+
+  <!-- Layer 1: Frontend UI -->
+  <g transform="translate(80, 74)">
+    <rect width="1000" height="58" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="24" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#38BDF8">
+      Frontend Presentation &amp; State Layer (src/)
+    </text>
+    <text x="24" y="45" font-family="ui-monospace, monospace" font-size="11.5" fill="#CBD5E1">
+      React 19 · TypeScript · Tailwind CSS 4 · Zustand Stores (22+ domains) · Monaco Editor · Recharts · Lucide Icons
+    </text>
+  </g>
+
+  <!-- Vertical connector UI -> Bridge -->
+  <line x1="580" y1="132" x2="580" y2="156" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4">
+    <animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.9s" repeatCount="indefinite" />
+  </line>
+
+  <!-- Layer 2: Runtime Capability Bridge -->
+  <g transform="translate(230, 156)">
+    <rect width="700" height="48" rx="10" fill="#131F38" stroke="#818CF8" stroke-width="1.5" />
+    <circle cx="24" cy="24" r="5" fill="#818CF8">
+      <animate attributeName="r" values="4;6.5;4" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="42" y="21" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#E0E7FF">
+      Runtime &amp; Desktop IPC Bridge (src/services/runtime/ + src/services/desktop/)
+    </text>
+    <text x="42" y="38" font-family="ui-monospace, monospace" font-size="11" fill="#A5B4FC">
+      Detects window.__TAURI_INTERNALS__ → routes to native Tauri commands or falls back cleanly to Browser APIs
+    </text>
+  </g>
+
+  <!-- Animated connectors to both runtime engines -->
+  <path d="M 460 204 L 295 258" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.1s" repeatCount="indefinite" />
+  </path>
+  <path d="M 700 204 L 865 258" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.1s" repeatCount="indefinite" />
+  </path>
+
+  <circle r="5" fill="#38BDF8" filter="url(#archGlow)">
+    <animateMotion dur="2s" repeatCount="indefinite">
+      <mpath href="#webLink" />
+    </animateMotion>
+  </circle>
+  <circle r="5" fill="#FB923C" filter="url(#archGlow)">
+    <animateMotion dur="2s" begin="0.6s" repeatCount="indefinite">
+      <mpath href="#tauriLink" />
+    </animateMotion>
+  </circle>
+
+  <!-- Left Engine: Browser Mode -->
+  <g transform="translate(36, 258)">
+    <rect width="516" height="148" rx="14" fill="#0F172A" stroke="#0284C7" stroke-width="1.5" />
+    <rect x="16" y="14" width="128" height="22" rx="6" fill="#0C4A6E" />
+    <text x="80" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#7DD3FC">BROWSER RUNTIME</text>
+    <text x="156" y="29" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Zero-Install Web Execution</text>
+
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#CBD5E1">
+      <rect x="16" y="48" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="26" y="64" fill="#38BDF8" font-weight="700">Transport &amp; Streams</text>
+      <text x="26" y="79" fill="#94A3B8">Fetch API · WebSocket · EventSource</text>
+
+      <rect x="266" y="48" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="276" y="64" fill="#38BDF8" font-weight="700">IndexedDB (Dexie.js v6)</text>
+      <text x="276" y="79" fill="#94A3B8">48 Object Stores · JSON Backups</text>
+
+      <rect x="16" y="96" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="26" y="112" fill="#38BDF8" font-weight="700">QuickJS WASM Sandbox</text>
+      <text x="26" y="127" fill="#94A3B8">Isolated pre/post pm.* scripts</text>
+
+      <rect x="266" y="96" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="276" y="112" fill="#38BDF8" font-weight="700">Client Analysis Tools</text>
+      <text x="276" y="127" fill="#94A3B8">OpenAPI, Docs, Ajv, JWT/JSON Tools</text>
+    </g>
+  </g>
+
+  <!-- Right Engine: Tauri 2 Rust Mode -->
+  <g transform="translate(608, 258)">
+    <rect width="516" height="148" rx="14" fill="#0F172A" stroke="#F97316" stroke-width="1.5" />
+    <rect x="16" y="14" width="154" height="22" rx="6" fill="#7C2D12" />
+    <text x="93" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FDBA74">TAURI 2 + RUST CORE</text>
+    <text x="182" y="29" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Native Desktop &amp; CLI</text>
+
+    <g font-family="ui-monospace, monospace" font-size="11" fill="#CBD5E1">
+      <rect x="16" y="48" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="26" y="64" fill="#FB923C" font-weight="700">Native Net &amp; TLS Inspector</text>
+      <text x="26" y="79" fill="#94A3B8">reqwest · rustls · x509-parser · proxy</text>
+
+      <rect x="266" y="48" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="276" y="64" fill="#FB923C" font-weight="700">SQLite + OS Keyring</text>
+      <text x="276" y="79" fill="#94A3B8">rusqlite backup · keyring secrets</text>
+
+      <rect x="16" y="96" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="26" y="112" fill="#FB923C" font-weight="700">Local Mock &amp; Git Engine</text>
+      <text x="26" y="127" fill="#94A3B8">axum server · git2 · zip archive check</text>
+
+      <rect x="266" y="96" width="234" height="38" rx="8" fill="#091120" stroke="#1E293B" />
+      <text x="276" y="112" fill="#FB923C" font-weight="700">DB Client &amp; Load Engine</text>
+      <text x="276" y="127" fill="#94A3B8">Postgres/MySQL/SQLite · api-studio CLI</text>
+    </g>
+  </g>
+</svg>

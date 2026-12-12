@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="360" viewBox="0 0 1160 360" role="img" aria-label="API Lifecycle, Testing and DevOps Continuous Loop">
+  <defs>
+    <linearGradient id="loopBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0E172A" />
+    </linearGradient>
+    <filter id="loopGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <path id="cycleOrbit" d="M 185 118 L 495 118 L 805 118 L 975 118 L 975 268 L 655 268 L 335 268 L 185 268 Z" />
+  </defs>
+
+  <rect width="1160" height="360" rx="16" fill="url(#loopBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <text x="32" y="38" font-family="Inter, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">
+    End-to-End API Lifecycle &amp; DevOps Automation Loop
+  </text>
+  <text x="32" y="58" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#94A3B8">
+    Design OpenAPI specs, serve local mocks, verify contracts, stress-test endpoints, audit TLS/headers, and automate CI/CD
+  </text>
+
+  <!-- Orbit loop track -->
+  <use href="#cycleOrbit" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round" />
+  <use href="#cycleOrbit" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="10 8" stroke-linejoin="round" opacity="0.75">
+    <animate attributeName="stroke-dashoffset" from="36" to="0" dur="1.5s" repeatCount="indefinite" />
+  </use>
+
+  <!-- Moving orbital particle -->
+  <circle r="6" fill="#10B981" filter="url(#loopGlow)">
+    <animateMotion dur="6s" repeatCount="indefinite">
+      <mpath href="#cycleOrbit" />
+    </animateMotion>
+  </circle>
+  <circle r="3" fill="#F8FAFC">
+    <animateMotion dur="6s" repeatCount="indefinite">
+      <mpath href="#cycleOrbit" />
+    </animateMotion>
+  </circle>
+
+  <!-- Top Row Cards -->
+  <g transform="translate(56, 80)">
+    <rect width="246" height="82" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="16" y="26" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#38BDF8">1. OpenAPI &amp; Versioning</text>
+    <text x="16" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">OpenAPI 3.0 / Swagger 2.0 Editor</text>
+    <text x="16" y="63" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Breaking-change Spec Diff &amp; Docs</text>
+  </g>
+
+  <g transform="translate(366, 80)">
+    <rect width="246" height="82" rx="12" fill="#0F172A" stroke="#818CF8" stroke-width="1.5" />
+    <text x="16" y="26" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#A5B4FC">2. Local Mock Servers</text>
+    <text x="16" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">Axum HTTP Mock Engine (Desktop)</text>
+    <text x="16" y="63" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Dynamic :params, Delays &amp; Request Logs</text>
+  </g>
+
+  <g transform="translate(676, 80)">
+    <rect width="246" height="82" rx="12" fill="#0F172A" stroke="#C084FC" stroke-width="1.5" />
+    <text x="16" y="26" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#D8B4FE">3. Contract &amp; Runner</text>
+    <text x="16" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">Spec Contract Checks &amp; Test Suites</text>
+    <text x="16" y="63" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">CSV/JSON Data Iterations &amp; Workflows</text>
+  </g>
+
+  <!-- Right vertical bridge -->
+  <g transform="translate(954, 152)">
+    <rect x="-12" y="16" width="66" height="44" rx="8" fill="#091322" stroke="#10B981" stroke-width="1" />
+    <text x="21" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#34D399">VERIFY</text>
+    <text x="21" y="50" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#94A3B8">LIVE</text>
+  </g>
+
+  <!-- Bottom Row Cards (Right to Left flow) -->
+  <g transform="translate(676, 228)">
+    <rect width="246" height="82" rx="12" fill="#0F172A" stroke="#10B981" stroke-width="1.5" />
+    <text x="16" y="26" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#34D399">4. Load &amp; Security Audit</text>
+    <text x="16" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">Smoke / Load / Stress / Spike Runs</text>
+    <text x="16" y="63" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">TLS X.509 Chain &amp; Header Audit</text>
+  </g>
+
+  <g transform="translate(366, 228)">
+    <rect width="246" height="82" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" />
+    <text x="16" y="26" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#FBBF24">5. Monitors, DB &amp; Graph</text>
+    <text x="16" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">Health Probes &amp; Webhook Alerts</text>
+    <text x="16" y="63" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">SQL Inspector &amp; Dependency Lineage</text>
+  </g>
+
+  <g transform="translate(56, 228)">
+    <rect width="246" height="82" rx="12" fill="#0F172A" stroke="#F472B6" stroke-width="1.5" />
+    <text x="16" y="26" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F472B6">6. CI/CD, Git &amp; CLI</text>
+    <text x="16" y="46" font-family="ui-monospace, monospace" font-size="10.5" fill="#CBD5E1">api-studio CLI (JSON / JUnit XML)</text>
+    <text x="16" y="63" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Git2 Workspace &amp; Secret Scanner</text>
+  </g>
+</svg>

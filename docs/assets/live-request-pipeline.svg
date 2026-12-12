@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="320" viewBox="0 0 1160 320" role="img" aria-label="Live Request and Scripting Execution Pipeline">
+  <defs>
+    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="100%" stop-color="#0D1627" />
+    </linearGradient>
+    <linearGradient id="streamLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <filter id="pipeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <path id="forwardFlow" d="M 110 154 L 1050 154" />
+  </defs>
+
+  <rect width="1160" height="320" rx="16" fill="url(#pipeBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="Inter, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">
+    Live Request, Scripting &amp; Assertion Execution Pipeline
+  </text>
+  <text x="32" y="59" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#94A3B8">
+    Step-by-step runtime flow from URL/body composition to QuickJS sandbox scripts, real transport, and test reports
+  </text>
+
+  <!-- Status indicator top-right -->
+  <g transform="translate(950, 24)">
+    <rect x="0" y="0" width="178" height="26" rx="13" fill="#0F172A" stroke="#1E3A5F" stroke-width="1" />
+    <circle cx="16" cy="13" r="4" fill="#38BDF8">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite" />
+    </circle>
+    <text x="28" y="17" font-family="ui-monospace, monospace" font-size="11" fill="#BAE6FD">LIVE STREAM · 3.6s LOOP</text>
+  </g>
+
+  <!-- Base connecting track -->
+  <line x1="110" y1="154" x2="1050" y2="154" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+  <line x1="110" y1="154" x2="1050" y2="154" stroke="url(#streamLine)" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="36" to="0" dur="1.2s" repeatCount="indefinite" />
+  </line>
+
+  <!-- Animated request packet moving across all 6 stages -->
+  <circle r="6" fill="#38BDF8" filter="url(#pipeGlow)">
+    <animateMotion dur="3.6s" repeatCount="indefinite">
+      <mpath href="#forwardFlow" />
+    </animateMotion>
+  </circle>
+  <circle r="3.5" fill="#F8FAFC">
+    <animateMotion dur="3.6s" repeatCount="indefinite">
+      <mpath href="#forwardFlow" />
+    </animateMotion>
+  </circle>
+
+  <!-- Stage 1: Request Builder -->
+  <g transform="translate(28, 92)">
+    <rect width="166" height="124" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="1;0.35;0.35;0.35;0.35;1" dur="3.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="14" y="14" width="38" height="20" rx="5" fill="#0C4A6E" />
+    <text x="33" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#38BDF8">01</text>
+    <text x="14" y="54" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F1F5F9">Request Builder</text>
+    <text x="14" y="74" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">HTTP / GraphQL / WS</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Auth, Params, Headers</text>
+    <text x="14" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#38BDF8">cURL Import / Export</text>
+  </g>
+
+  <!-- Stage 2: Variable Resolver -->
+  <g transform="translate(214, 92)">
+    <rect width="166" height="124" rx="12" fill="#0F172A" stroke="#818CF8" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.35;1;0.35;0.35;0.35;0.35" dur="3.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="14" y="14" width="38" height="20" rx="5" fill="#312E81" />
+    <text x="33" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">02</text>
+    <text x="14" y="54" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F1F5F9">Variable Engine</text>
+    <text x="14" y="74" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Resolves {{base_url}}</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Global &gt; Env &gt; Collection</text>
+    <text x="14" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#A5B4FC">Secret Masking</text>
+  </g>
+
+  <!-- Stage 3: Pre-Request QuickJS -->
+  <g transform="translate(400, 92)">
+    <rect width="166" height="124" rx="12" fill="#0F172A" stroke="#C084FC" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.35;0.35;1;0.35;0.35;0.35" dur="3.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="14" y="14" width="38" height="20" rx="5" fill="#581C87" />
+    <text x="33" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#D8B4FE">03</text>
+    <text x="14" y="54" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F1F5F9">Pre-Request Script</text>
+    <text x="14" y="74" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">QuickJS WASM Sandbox</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">pm.environment.set()</text>
+    <text x="14" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#D8B4FE">Crypto / Dynamic Auth</text>
+  </g>
+
+  <!-- Stage 4: Transport Engine -->
+  <g transform="translate(586, 92)">
+    <rect width="166" height="124" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.35;0.35;0.35;1;0.35;0.35" dur="3.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="14" y="14" width="38" height="20" rx="5" fill="#78350F" />
+    <text x="33" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FCD34D">04</text>
+    <text x="14" y="54" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F1F5F9">Transport Layer</text>
+    <text x="14" y="74" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Browser Fetch / WS</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">or Rust reqwest/rustls</text>
+    <text x="14" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#FBBF24">Proxy + Cancel + Timeout</text>
+  </g>
+
+  <!-- Stage 5: Post-Response & Ajv -->
+  <g transform="translate(772, 92)">
+    <rect width="166" height="124" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.35;0.35;0.35;0.35;1;0.35" dur="3.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="14" y="14" width="38" height="20" rx="5" fill="#064E3B" />
+    <text x="33" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#6EE7B7">05</text>
+    <text x="14" y="54" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F1F5F9">Tests &amp; Validation</text>
+    <text x="14" y="74" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">pm.test() / pm.expect()</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Ajv JSON Schema Check</text>
+    <text x="14" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#34D399">OpenAPI Contract Diff</text>
+  </g>
+
+  <!-- Stage 6: Response & Storage -->
+  <g transform="translate(958, 92)">
+    <rect width="174" height="124" rx="12" fill="#0F172A" stroke="#22C55E" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.35;0.35;0.35;0.35;0.35;1" dur="3.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="14" y="14" width="38" height="20" rx="5" fill="#14532D" />
+    <text x="33" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">06</text>
+    <text x="14" y="54" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F1F5F9">Response &amp; History</text>
+    <text x="14" y="74" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">JSON / XML / Hex Viewer</text>
+    <text x="14" y="90" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Timing Breakdown + Diff</text>
+    <text x="14" y="106" font-family="ui-monospace, monospace" font-size="10.5" fill="#4ADE80">IndexedDB / SQLite Save</text>
+  </g>
+
+  <!-- Bottom Live Console Strip -->
+  <g transform="translate(28, 240)">
+    <rect width="1104" height="54" rx="10" fill="#060A12" stroke="#1E293B" stroke-width="1" />
+    <circle cx="22" cy="27" r="4.5" fill="#22C55E">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="38" y="31" font-family="ui-monospace, monospace" font-size="12" fill="#CBD5E1">
+      [ExecutionConsole] POST https://api.example.com/v1/checkout →
+    </text>
+    <text x="498" y="31" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#4ADE80">
+      HTTP 200 OK
+    </text>
+    <text x="596" y="31" font-family="ui-monospace, monospace" font-size="12" fill="#38BDF8">
+      · DNS 4ms · TLS 11ms · TTFB 18ms · Assertions 4/4 Passed · Persisted
+    </text>
+  </g>
+</svg>
