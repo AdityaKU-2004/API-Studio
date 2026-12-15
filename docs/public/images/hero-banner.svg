@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="API Studio Live Overview Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="55%" stop-color="#0B1324" />
+      <stop offset="100%" stop-color="#081C28" />
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111C33" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0B1222" stop-opacity="0.96" />
+    </linearGradient>
+    <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.45" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <path id="pulseTrack" d="M 730 222 C 770 222, 785 182, 820 182 C 855 182, 870 250, 905 250 C 940 250, 955 198, 995 198 C 1035 198, 1050 222, 1110 222" />
+  </defs>
+
+  <rect width="1200" height="340" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="340" rx="18" fill="url(#gridPattern)" />
+
+  <!-- Ambient subtle glow orbs -->
+  <circle cx="170" cy="70" r="140" fill="#06B6D4" opacity="0.08">
+    <animate attributeName="opacity" values="0.06;0.12;0.06" dur="5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="1040" cy="270" r="160" fill="#10B981" opacity="0.07">
+    <animate attributeName="opacity" values="0.05;0.11;0.05" dur="6s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Outer border -->
+  <rect x="1" y="1" width="1198" height="338" rx="17" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Top bar inside banner -->
+  <g transform="translate(48, 42)">
+    <rect x="0" y="0" width="232" height="28" rx="14" fill="#0F172A" stroke="#1E3A5F" stroke-width="1" />
+    <circle cx="16" cy="14" r="4.5" fill="#10B981">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="16" cy="14" r="4.5" fill="none" stroke="#10B981" stroke-width="1.5">
+      <animate attributeName="r" values="4.5;10;4.5" dur="1.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.8;0;0.8" dur="1.6s" repeatCount="indefinite" />
+    </circle>
+    <text x="30" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#94A3B8" letter-spacing="0.6">
+      TAURI 2 DESKTOP + WEB RUNTIME
+    </text>
+  </g>
+
+  <!-- Brand emblem + Title -->
+  <g transform="translate(48, 96)">
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="#0E172A" stroke="url(#accentCyan)" stroke-width="2" />
+    <path d="M 18 42 L 28 20 L 38 42 M 21 35 L 35 35" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="46" cy="24" r="5" fill="#10B981" filter="url(#glow)">
+      <animate attributeName="r" values="4.5;6;4.5" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <path d="M 42 42 L 49 34" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
+
+    <text x="84" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="42" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">
+      API Studio
+    </text>
+    <text x="86" y="61" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" fill="#94A3B8">
+      Full-Lifecycle API Design, Multi-Protocol Testing, Security Auditing &amp; DevOps Automation
+    </text>
+  </g>
+
+  <!-- Protocol badges row -->
+  <g transform="translate(48, 198)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="118" height="30" rx="8" fill="#0F172A" stroke="#0284C7" stroke-width="1" />
+    <text x="59" y="19" text-anchor="middle" fill="#38BDF8">HTTP / REST</text>
+
+    <rect x="130" y="0" width="106" height="30" rx="8" fill="#0F172A" stroke="#A855F7" stroke-width="1" />
+    <text x="183" y="19" text-anchor="middle" fill="#C084FC">GraphQL</text>
+
+    <rect x="248" y="0" width="118" height="30" rx="8" fill="#0F172A" stroke="#10B981" stroke-width="1" />
+    <text x="307" y="19" text-anchor="middle" fill="#34D399">WebSocket</text>
+
+    <rect x="378" y="0" width="128" height="30" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="1" />
+    <text x="442" y="19" text-anchor="middle" fill="#FBBF24">SSE Streams</text>
+
+    <rect x="518" y="0" width="130" height="30" rx="8" fill="#0F172A" stroke="#EC4899" stroke-width="1" />
+    <text x="583" y="19" text-anchor="middle" fill="#F472B6">OpenAPI + CLI</text>
+  </g>
+
+  <!-- Tech stack footer line -->
+  <text x="48" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13.5" fill="#CBD5E1">
+    React 19 · TypeScript · Zustand · Monaco · QuickJS Sandbox · IndexedDB (Dexie) · Rust + SQLite + Keyring · Axum Mocks
+  </text>
+  <text x="48" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#64748B">
+    Desktop (.deb / Native TLS / Git / DB Tools) &amp; Browser Execution Modes
+  </text>
+
+  <!-- Right Live Telemetry Panel -->
+  <g>
+    <rect x="706" y="42" width="446" height="256" rx="14" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="706" y="42" width="446" height="34" rx="14" fill="#0F172A" />
+    <rect x="706" y="64" width="446" height="12" fill="#0F172A" />
+    <circle cx="726" cy="59" r="4.5" fill="#EF4444" opacity="0.85" />
+    <circle cx="742" cy="59" r="4.5" fill="#F59E0B" opacity="0.85" />
+    <circle cx="758" cy="59" r="4.5" fill="#10B981" opacity="0.85" />
+    <text x="778" y="63" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#94A3B8">
+      live-execution-monitor · v2.0.0
+    </text>
+
+    <!-- Request line -->
+    <rect x="726" y="90" width="54" height="24" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1" />
+    <text x="753" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#34D399">POST</text>
+    <text x="790" y="106" font-family="ui-monospace, monospace" font-size="12" fill="#E2E8F0">https://api.studio.dev/v2/orders</text>
+
+    <!-- Status + metrics row -->
+    <rect x="726" y="126" width="90" height="24" rx="6" fill="#052E16" stroke="#22C55E" stroke-width="1" />
+    <text x="771" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#4ADE80">200 OK</text>
+
+    <rect x="824" y="126" width="92" height="24" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+    <text x="870" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#38BDF8">TLS 1.3 · 24ms</text>
+
+    <rect x="924" y="126" width="104" height="24" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+    <text x="976" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#C084FC">Tests 6/6 Pass</text>
+
+    <rect x="1036" y="126" width="96" height="24" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+    <text x="1084" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#FBBF24">1.4 KB</text>
+
+    <!-- Live waveform graph -->
+    <rect x="726" y="164" width="406" height="114" rx="10" fill="#070D19" stroke="#1E293B" stroke-width="1" />
+    <line x1="726" y1="222" x2="1132" y2="222" stroke="#1E293B" stroke-dasharray="4 4" stroke-width="1" />
+    <use href="#pulseTrack" fill="none" stroke="url(#accentCyan)" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Animated glowing packet traveling along the waveform -->
+    <circle r="5" fill="#38BDF8" filter="url(#glow)">
+      <animateMotion dur="2.8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#pulseTrack" />
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="#10B981">
+      <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#pulseTrack" />
+      </animateMotion>
+    </circle>
+
+    <text x="738" y="268" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748B">
+      PRE-SCRIPT (QuickJS) → NATIVE TLS / FETCH → AJV SCHEMA → SQLITE LOG
+    </text>
+  </g>
+</svg>

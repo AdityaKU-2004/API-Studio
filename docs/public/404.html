@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — API Studio Documentation</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var base = loc.pathname.split('/').slice(0, 2).join('/');
+        loc.replace(loc.origin + (base || '') + '/#/introduction/welcome');
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to API Studio Documentation...</p>
+  </body>
+</html>
