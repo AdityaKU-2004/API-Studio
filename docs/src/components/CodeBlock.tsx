@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import Prism from 'prismjs';
+import 'prismjs/themes/prism.css';
+import 'prismjs/components/prism-clike';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-json';
 import 'prismjs/components/prism-javascript';
@@ -109,9 +111,11 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ language, code }) => {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100 font-mono">
+      <pre
+        className={`language-${normalizedLang} !m-0 !rounded-none !bg-transparent overflow-x-auto !p-4 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100 font-mono`}
+      >
         <code
-          className={`language-${normalizedLang}`}
+          className={`language-${normalizedLang} !bg-transparent !p-0`}
           dangerouslySetInnerHTML={{ __html: highlightedHtml }}
         />
       </pre>

@@ -45,7 +45,17 @@
   background: rgba(56, 189, 248, 0.2);
 }
 
-/* PrismJS Dual-Theme Syntax Highlighting */
+/* PrismJS Dual-Theme Syntax Highlighting (overrides prism.css defaults) */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: inherit;
+  background: transparent;
+  text-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.625;
+}
+
 .token.comment,
 .token.prolog,
 .token.doctype,
@@ -106,12 +116,14 @@
 .language-css .token.string,
 .style .token.string {
   color: #0369a1;
+  background: transparent;
 }
 
 .dark .token.operator,
 .dark .token.entity,
 .dark .token.url {
   color: #67e8f9;
+  background: transparent;
 }
 
 .token.atrule,

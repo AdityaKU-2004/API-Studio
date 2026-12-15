@@ -24,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: 'npm'
@@ -43,17 +43,24 @@ jobs:
 
       - name: Type-check documentation project
         working-directory: docs
-        run: npm run lint
+        run: npx tsc --noEmit
 
       - name: Build documentation bundle
         working-directory: docs
-        env:
-          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-        run: npm run build
+        run: |
+          RAW_BASE="${{ steps.pages.outputs.base_path }}"
+          if [ -n "$RAW_BASE" ]; then
+            export VITE_BASE_PATH="${RAW_BASE%/}/"
+          else
+            export VITE_BASE_PATH="/API-Studio/"
+          fi
+          echo "Using VITE_BASE_PATH=$VITE_BASE_PATH"
+          npm run build
 
       - name: Verify build output
         run: |
           test -s docs/dist/index.html
+          test -s docs/dist/404.html
           test -s docs/dist/logo.svg
           test -s docs/dist/images/hero-banner.svg
 
